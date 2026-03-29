@@ -94,7 +94,7 @@ def iterative_classification(G, features, labels, train_idx, test_idx, num_class
     X_train = features[train_idx]
     y_train = labels[train_idx]
 
-    phi_0 = LogisticRegression(max_iter=1000, random_state=42, solver='lbfgs', multi_class='multinomial')
+    phi_0 = LogisticRegression(max_iter=1000, random_state=42, solver='lbfgs')
     phi_0.fit(X_train, y_train)
 
     current_labels = {idx: labels[idx] for idx in train_idx}
@@ -105,7 +105,7 @@ def iterative_classification(G, features, labels, train_idx, test_idx, num_class
     ])
 
     X_train_combined = np.hstack([X_train, Z_train])
-    phi_r = LogisticRegression(max_iter=1000, random_state=42, solver='lbfgs', multi_class='multinomial')
+    phi_r = LogisticRegression(max_iter=1000, random_state=42, solver='lbfgs')
     phi_r.fit(X_train_combined, y_train)
 
     X_test = features[test_idx]
